@@ -27,8 +27,8 @@
         <div id="result" aria-live="polite"></div>
         <label>采集记录 <select id="evidence-select"></select></label>
         <table>
-          <caption>该次操作的实际资源请求</caption>
-          <thead><tr><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th></tr></thead>
+          <caption>该次操作的实际资源请求（只有「有权计入」的传输计入本入口）</caption>
+          <thead><tr><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th><th scope="col">归属</th></tr></thead>
           <tbody id="resources"></tbody>
         </table>
       </section>
@@ -37,6 +37,16 @@
         <form id="review-form">
           <label>传输上限（B） <input type="number" id="limit" min="0" step="1" value="12000" required></label>
           <button>复核所选采集</button>
+        </form>
+        <form id="amend-form">
+          <label>待签复核
+            <select id="amend-select"></select>
+          </label>
+          <label>更正上限（B） <input type="number" id="amend-limit" min="0" step="1" value="12000" required></label>
+          <button type="submit" name="action" value="amend">更正待签金额</button>
+          <button type="submit" name="action" value="reopen">结束并另领更正</button>
+          <button type="submit" name="action" value="return" formnovalidate>退回重审</button>
+          <button type="submit" name="action" value="rereview" formnovalidate>重审后重新领取</button>
         </form>
         <p id="review-status" role="status"></p>
         <ul id="reviews"></ul>
